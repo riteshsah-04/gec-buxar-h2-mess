@@ -1,0 +1,166 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --navy: #0a2540;
+    --navy-light: #14365e;
+    --blue: #1e5fbf;
+    --blue-light: #3b82f6;
+    --accent: #f59e0b;
+    --accent-warm: #fb923c;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    color: #0f172a;
+    background: #f1f5f9;
+  }
+}
+
+@layer components {
+  /* 3D card with layered shadows and hover lift */
+  .card-3d {
+    background: #ffffff;
+    border-radius: 1rem;
+    box-shadow:
+      0 1px 2px rgba(10, 37, 64, 0.06),
+      0 4px 8px rgba(10, 37, 64, 0.06),
+      0 12px 24px rgba(10, 37, 64, 0.08);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .card-3d:hover {
+    transform: translateY(-4px);
+    box-shadow:
+      0 2px 4px rgba(10, 37, 64, 0.08),
+      0 8px 16px rgba(10, 37, 64, 0.1),
+      0 20px 40px rgba(10, 37, 64, 0.12);
+  }
+
+  /* Tactile pressable button */
+  .btn-3d {
+    position: relative;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.2s ease;
+    box-shadow:
+      0 1px 2px rgba(10, 37, 64, 0.2),
+      0 4px 8px rgba(10, 37, 64, 0.15);
+  }
+  .btn-3d:active {
+    transform: translateY(2px);
+    box-shadow:
+      0 1px 2px rgba(10, 37, 64, 0.15),
+      0 2px 4px rgba(10, 37, 64, 0.1);
+  }
+
+  .btn-primary {
+    background: linear-gradient(180deg, #1e5fbf 0%, #14365e 100%);
+    color: #fff;
+  }
+  .btn-primary:hover {
+    background: linear-gradient(180deg, #2f74d6 0%, #1a4778 100%);
+  }
+
+  .btn-accent {
+    background: linear-gradient(180deg, #fbbf24 0%, #f59e0b 100%);
+    color: #1f2937;
+  }
+  .btn-accent:hover {
+    background: linear-gradient(180deg, #fcd34d 0%, #d97706 100%);
+  }
+
+  /* Glassmorphism stat widget */
+  .glass {
+    background: rgba(255, 255, 255, 0.65);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    box-shadow:
+      0 4px 12px rgba(10, 37, 64, 0.06),
+      inset 0 1px 0 rgba(255, 255, 255, 0.6);
+  }
+
+  .glass-dark {
+    background: rgba(10, 37, 64, 0.7);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+/* Animations */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up {
+  animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+/* Star rating 3D glow */
+.star-3d {
+  transition: transform 0.15s cubic-bezier(0.16, 1, 0.3, 1), filter 0.15s ease;
+}
+.star-3d:hover {
+  transform: scale(1.25) translateY(-2px);
+  filter: drop-shadow(0 2px 6px rgba(245, 158, 11, 0.6));
+}
+
+/* 3D college logo — embossed medallion look */
+.logo-3d {
+  border-radius: 9999px;
+  box-shadow:
+    0 1px 2px rgba(10, 37, 64, 0.25),
+    0 6px 14px rgba(10, 37, 64, 0.28),
+    0 14px 30px rgba(10, 37, 64, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(10, 37, 64, 0.12);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.logo-3d:hover {
+  transform: translateY(-3px) scale(1.04) rotate(-2deg);
+  box-shadow:
+    0 2px 4px rgba(10, 37, 64, 0.3),
+    0 10px 22px rgba(10, 37, 64, 0.35),
+    0 22px 46px rgba(10, 37, 64, 0.38),
+    inset 0 1px 1px rgba(255, 255, 255, 0.9),
+    inset 0 -2px 4px rgba(10, 37, 64, 0.12);
+}
+
+/* Slow floating animation for the hero logo */
+@keyframes floatY {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+.animate-float {
+  animation: floatY 5s ease-in-out infinite;
+}
+
+/* 3D tilt sheen that catches the light */
+.logo-3d::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 45%, rgba(255,255,255,0) 60%, rgba(255,255,255,0.25) 100%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+/* Smooth scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
